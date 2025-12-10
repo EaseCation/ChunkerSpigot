@@ -1,0 +1,26 @@
+name: ChunkerSpigot
+version: '1.0.0'
+main: net.easecation.spigot.chunker.ChunkerSpigot
+api-version: 1.16
+author: EaseCation
+description: 使用 Chunker 转换 Minecraft 地图格式
+
+softdepend:
+  - Multiverse-Core
+
+commands:
+  chunker:
+    description: Chunker 地图转换命令
+    usage: /<command> <import|export|versions> [参数]
+    permission: chunker.use
+
+permissions:
+  chunker.use:
+    description: 允许使用 Chunker 命令
+    default: op
+  chunker.import:
+    description: 允许导入世界
+    default: op
+  chunker.export:
+    description: 允许导出世界
+    default: op

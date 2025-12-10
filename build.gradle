@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'net.easecation'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+    maven { url = 'https://oss.sonatype.org/content/repositories/snapshots/' }
+}
+
+dependencies {
+    // Spigot API - 使用较低版本以支持更多服务器
+    compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
+
+    // Chunker 核心库
+    implementation 'com.hivemc.chunker:cli:1.14.0'
+    shadow 'com.hivemc.chunker:cli:1.14.0'
+}
+
+shadowJar {
+    configurations = [project.configurations.shadow]
+    archiveClassifier.set('')
+
+    // 重定位包以避免冲突
+    relocate 'com.google', 'net.easecation.chunker.libs.google'
+    relocate 'it.unimi.dsi', 'net.easecation.chunker.libs.fastutil'
+    relocate 'org.iq80.leveldb', 'net.easecation.chunker.libs.leveldb'
+
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
+}
+
+build.dependsOn shadowJar
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
