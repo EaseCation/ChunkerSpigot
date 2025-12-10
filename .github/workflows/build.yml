@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout ChunkerSpigot
+        uses: actions/checkout@v4
+
+      - name: Checkout ChunkerPatch
+        uses: actions/checkout@v4
+        with:
+          repository: EaseCation/ChunkerPatch
+          path: ChunkerPatch
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Apply NetEase patch to Chunker
+        working-directory: ChunkerPatch/Chunker
+        run: |
+          git apply ../0001-Implement-netease-support.patch
+
+      - name: Build and publish Chunker to Maven Local
+        working-directory: ChunkerPatch/Chunker
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :cli:publishToMavenLocal
+
+      - name: Build ChunkerSpigot
+        run: |
+          chmod +x ./gradlew
+          ./gradlew shadowJar
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChunkerSpigot
+          path: build/libs/ChunkerSpigot-*-all.jar
+          if-no-files-found: error
