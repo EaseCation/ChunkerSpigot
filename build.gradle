@@ -23,8 +23,8 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
 
     // Chunker 核心库
-    implementation 'com.hivemc.chunker:cli:1.14.0'
-    shadow 'com.hivemc.chunker:cli:1.14.0'
+    implementation 'com.hivemc.chunker:cli:1.22.0'
+    shadow 'com.hivemc.chunker:cli:1.22.0'
 }
 
 shadowJar {

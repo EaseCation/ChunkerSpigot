@@ -1,14 +1,17 @@
 package net.easecation.spigot.chunker.core;
 
+import com.hivemc.chunker.conversion.encoding.EncodingType;
 import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 /**
  * 服务器版本检测和版本格式解析工具
  *
- * 基于 Chunker 1.14.0 支持的版本列表
+ * 支持的版本列表直接从 Chunker 读取
  */
 public class VersionDetector {
 
@@ -48,181 +51,17 @@ public class VersionDetector {
     }
 
     /**
-     * 获取支持的 Java 版本列表
-     * 基于 Chunker 1.14.0 的 JavaDataVersion
+     * 获取支持的 Java 版本列表，直接取自 Chunker 的 {@link EncodingType#JAVA}，随 Chunker 升级自动更新。
      */
     public static List<String> getSupportedJavaVersions() {
-        List<String> versions = new ArrayList<>();
-
-        // 1.8
-        versions.add("JAVA_1_8_8");
-
-        // 1.9
-        versions.add("JAVA_1_9");
-        versions.add("JAVA_1_9_1");
-        versions.add("JAVA_1_9_2");
-        versions.add("JAVA_1_9_3");
-        versions.add("JAVA_1_9_4");
-
-        // 1.10
-        versions.add("JAVA_1_10");
-        versions.add("JAVA_1_10_1");
-        versions.add("JAVA_1_10_2");
-
-        // 1.11
-        versions.add("JAVA_1_11");
-        versions.add("JAVA_1_11_1");
-        versions.add("JAVA_1_11_2");
-
-        // 1.12
-        versions.add("JAVA_1_12");
-        versions.add("JAVA_1_12_1");
-        versions.add("JAVA_1_12_2");
-
-        // 1.13
-        versions.add("JAVA_1_13");
-        versions.add("JAVA_1_13_1");
-        versions.add("JAVA_1_13_2");
-
-        // 1.14
-        versions.add("JAVA_1_14");
-        versions.add("JAVA_1_14_1");
-        versions.add("JAVA_1_14_2");
-        versions.add("JAVA_1_14_3");
-        versions.add("JAVA_1_14_4");
-
-        // 1.15
-        versions.add("JAVA_1_15");
-        versions.add("JAVA_1_15_1");
-        versions.add("JAVA_1_15_2");
-
-        // 1.16
-        versions.add("JAVA_1_16");
-        versions.add("JAVA_1_16_1");
-        versions.add("JAVA_1_16_2");
-        versions.add("JAVA_1_16_3");
-        versions.add("JAVA_1_16_4");
-        versions.add("JAVA_1_16_5");
-
-        // 1.17
-        versions.add("JAVA_1_17");
-        versions.add("JAVA_1_17_1");
-
-        // 1.18
-        versions.add("JAVA_1_18");
-        versions.add("JAVA_1_18_1");
-        versions.add("JAVA_1_18_2");
-
-        // 1.19
-        versions.add("JAVA_1_19");
-        versions.add("JAVA_1_19_1");
-        versions.add("JAVA_1_19_2");
-        versions.add("JAVA_1_19_3");
-        versions.add("JAVA_1_19_4");
-
-        // 1.20
-        versions.add("JAVA_1_20");
-        versions.add("JAVA_1_20_1");
-        versions.add("JAVA_1_20_2");
-        versions.add("JAVA_1_20_3");
-        versions.add("JAVA_1_20_4");
-        versions.add("JAVA_1_20_5");
-        versions.add("JAVA_1_20_6");
-
-        // 1.21
-        versions.add("JAVA_1_21");
-        versions.add("JAVA_1_21_1");
-        versions.add("JAVA_1_21_2");
-        versions.add("JAVA_1_21_3");
-        versions.add("JAVA_1_21_4");
-        versions.add("JAVA_1_21_5");
-        versions.add("JAVA_1_21_6");
-        versions.add("JAVA_1_21_7");
-        versions.add("JAVA_1_21_8");
-        versions.add("JAVA_1_21_9");
-        versions.add("JAVA_1_21_10");
-        versions.add("JAVA_1_21_11");
-
-        return versions;
+        return formatIds(EncodingType.JAVA, false);
     }
 
     /**
-     * 获取支持的 Bedrock 版本列表
-     * 基于 Chunker 1.14.0 的 BedrockDataVersion
+     * 获取支持的 Bedrock 版本列表，直接取自 Chunker 的 {@link EncodingType#BEDROCK}，随 Chunker 升级自动更新。
      */
     public static List<String> getSupportedBedrockVersions() {
-        List<String> versions = new ArrayList<>();
-
-        // 1.12
-        versions.add("BEDROCK_1_12_0");
-
-        // 1.13
-        versions.add("BEDROCK_1_13_0");
-
-        // 1.14
-        versions.add("BEDROCK_1_14_0");
-        versions.add("BEDROCK_1_14_20");
-        versions.add("BEDROCK_1_14_30");
-        versions.add("BEDROCK_1_14_60");
-
-        // 1.16
-        versions.add("BEDROCK_1_16_0");
-        versions.add("BEDROCK_1_16_20");
-        versions.add("BEDROCK_1_16_40");
-        versions.add("BEDROCK_1_16_100");
-        versions.add("BEDROCK_1_16_200");
-        versions.add("BEDROCK_1_16_210");
-        versions.add("BEDROCK_1_16_220");
-
-        // 1.17
-        versions.add("BEDROCK_1_17_0");
-        versions.add("BEDROCK_1_17_10");
-        versions.add("BEDROCK_1_17_30");
-        versions.add("BEDROCK_1_17_40");
-
-        // 1.18
-        versions.add("BEDROCK_1_18_0");
-        versions.add("BEDROCK_1_18_10");
-        versions.add("BEDROCK_1_18_30");
-
-        // 1.19
-        versions.add("BEDROCK_1_19_0");
-        versions.add("BEDROCK_1_19_10");
-        versions.add("BEDROCK_1_19_20");
-        versions.add("BEDROCK_1_19_30");
-        versions.add("BEDROCK_1_19_40");
-        versions.add("BEDROCK_1_19_50");
-        versions.add("BEDROCK_1_19_60");
-        versions.add("BEDROCK_1_19_70");
-        versions.add("BEDROCK_1_19_80");
-
-        // 1.20
-        versions.add("BEDROCK_1_20_0");
-        versions.add("BEDROCK_1_20_10");
-        versions.add("BEDROCK_1_20_30");
-        versions.add("BEDROCK_1_20_40");
-        versions.add("BEDROCK_1_20_50");
-        versions.add("BEDROCK_1_20_60");
-        versions.add("BEDROCK_1_20_70");
-        versions.add("BEDROCK_1_20_80");
-
-        // 1.21
-        versions.add("BEDROCK_1_21_0");
-        versions.add("BEDROCK_1_21_20");
-        versions.add("BEDROCK_1_21_30");
-        versions.add("BEDROCK_1_21_40");
-        versions.add("BEDROCK_1_21_50");
-        versions.add("BEDROCK_1_21_60");
-        versions.add("BEDROCK_1_21_70");
-        versions.add("BEDROCK_1_21_80");
-        versions.add("BEDROCK_1_21_90");
-        versions.add("BEDROCK_1_21_93");
-        versions.add("BEDROCK_1_21_100");
-        versions.add("BEDROCK_1_21_110");
-        versions.add("BEDROCK_1_21_120");
-        versions.add("BEDROCK_1_21_130");
-
-        return versions;
+        return formatIds(EncodingType.BEDROCK, true);
     }
 
     /**
@@ -239,13 +78,29 @@ public class VersionDetector {
      * 获取最新的 Java 版本
      */
     public static String getLatestJavaVersion() {
-        return "JAVA_1_21_11";
+        List<String> versions = getSupportedJavaVersions();
+        return versions.get(versions.size() - 1);
     }
 
     /**
      * 获取最新的 Bedrock 版本
      */
     public static String getLatestBedrockVersion() {
-        return "BEDROCK_1_21_130";
+        List<String> versions = getSupportedBedrockVersions();
+        return versions.get(versions.size() - 1);
+    }
+
+    /**
+     * 转成 {@code Messenger.findWriter} 接受的 ID，例如 JAVA_1_21、JAVA_1_21_11、BEDROCK_1_21_130。
+     * Java 省略为 0 的补丁号，Bedrock 保留，与之前手写列表的写法一致。
+     */
+    private static List<String> formatIds(EncodingType type, boolean keepZeroPatch) {
+        String prefix = type.getName().toUpperCase(Locale.ROOT);
+        return type.getSupportedVersions().stream()
+                .sorted()
+                .map(version -> prefix + "_" + version.getMajor() + "_" + version.getMinor()
+                        + (keepZeroPatch || version.getPatch() != 0 ? "_" + version.getPatch() : ""))
+                .distinct()
+                .collect(Collectors.toList());
     }
 }
